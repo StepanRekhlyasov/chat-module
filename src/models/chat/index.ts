@@ -9,6 +9,12 @@ export const useChatStore = defineStore('chat', () => {
   if(!localStorage.getItem('cfa_patient_session_uid')){
     localStorage.setItem('cfa_patient_session_uid', generateSessionUid())
   }
+<<<<<<< HEAD
+=======
+  if(!localStorage.getItem('cfa_practitioner_uid')){
+    localStorage.setItem('cfa_practitioner_uid', generateSessionUid())
+  }
+>>>>>>> e3ed787 (sync)
 
   async function sendMessage(text : string){
     const response = await api.sendMessage(text)

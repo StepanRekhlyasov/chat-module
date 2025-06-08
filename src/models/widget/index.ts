@@ -10,17 +10,24 @@ export type Params = {
     left?: string,
     right?: string,
     bottom?: string
+<<<<<<< HEAD
   },
   cfa_practitioner_uid?: string
+=======
+  }
+>>>>>>> e3ed787 (sync)
 }
 
 export const useWidgetStore = defineStore('widget', () => {
   const isMobile = ref(false)
   const isMiniMode = ref(false)
   function initStore(parameters?: Params){
+<<<<<<< HEAD
     if(parameters?.cfa_practitioner_uid){
       localStorage.setItem('cfa_practitioner_uid', parameters.cfa_practitioner_uid)
     }
+=======
+>>>>>>> e3ed787 (sync)
     if(parameters?.colors){
       setColors(parameters.colors)
     }
