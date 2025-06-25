@@ -1,0 +1,7 @@
+export { default as ChatToggle } from './ChatToggle.vue'
+export { default as IconAssistant } from './IconAssistant.vue'
+export { default as IconFacebook } from './IconFacebook.vue'
+export { default as IconWhatsup } from './IconWhatsup.vue'
+export { default as IconSend } from './IconSend.vue'
+export { default as InputTextarea } from './InputTextarea.vue'
+export { default as IconWebChat } from './IconWebChat.vue'
