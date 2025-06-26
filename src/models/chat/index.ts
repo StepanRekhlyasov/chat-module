@@ -9,12 +9,6 @@ export const useChatStore = defineStore('chat', () => {
   if(!localStorage.getItem('cfa_patient_session_uid')){
     localStorage.setItem('cfa_patient_session_uid', generateSessionUid())
   }
-<<<<<<< HEAD
-=======
-  if(!localStorage.getItem('cfa_practitioner_uid')){
-    localStorage.setItem('cfa_practitioner_uid', generateSessionUid())
-  }
->>>>>>> e3ed787 (sync)
 
   async function sendMessage(text : string){
     const response = await api.sendMessage(text)
@@ -24,7 +18,7 @@ export const useChatStore = defineStore('chat', () => {
     const response = await api.getMessages()
     messages.value = []
     response?.data?.[0]?.messages.map((row : any) => {
-      if(row.human.trim()){
+      if(row.human?.trim()){
         messages.value.push({
           role: 'human',
           content: row.human

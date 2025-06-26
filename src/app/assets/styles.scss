@@ -294,3 +294,13 @@
   height: 36px;
   padding: 0 0  0 10px;
 }
+.cfa-chat-message {
+  li {
+    list-style: initial!important;
+  }
+  ul {
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    padding-inline-start: 40px;
+  }
+}

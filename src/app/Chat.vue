@@ -19,7 +19,7 @@
             <VueMarkdown :source="msg.content" v-if="msg.role === 'ai'" class="msg msg-ai"></VueMarkdown>
             <template class="msg msg-human" v-else>{{ msg.content }}</template>
           </div>
-          <div v-if="isThinking" class="cfa-chat-message">
+          <div v-if="isThinking" class="cfa-chat-message cfa-chat-thinking">
             <span>Assistant is thinking{{ dots }}</span>
           </div>
         </div>
@@ -77,14 +77,19 @@ async function sendMessage(msg?: string) {
   const interval = setInterval(() => {
     dots.value = dots.value.length < 3 ? dots.value + '.' : ''
   }, 250)
-  const response = await chatStore.sendMessage(text)
-  if(response?.token){
-    localStorage.setItem('cfa_token', response?.token)
+  try {
+    const response = await chatStore.sendMessage(text)
+    if(response?.token){
+      localStorage.setItem('cfa_token', response?.token)
+    }
+    await chatStore.getMessages()
+  } catch (error) {
+    console.log(error)
+  } finally {
+    isThinking.value = false
+    clearInterval(interval)
+    dots.value = ''
   }
-  await chatStore.getMessages()
-  isThinking.value = false
-  clearInterval(interval)
-  dots.value = ''
 }
 
 onBeforeMount(()=>{
@@ -116,6 +121,9 @@ watch(() => isOpen.value, () => {
 })
 </script>
 <style scoped lang="scss">
+.cfa-chat-thinking {
+  color: var(--color-grey);
+}
 .cfa-chat-window--mobile {
   top: 0;
   left: 0;
