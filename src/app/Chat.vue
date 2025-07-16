@@ -16,7 +16,7 @@
             class="cfa-chat-message"
             :class="'cfa-chat-message--' + msg.role"
           >
-            <VueMarkdown :source="msg.content" v-if="msg.role === 'ai'" class="msg msg-ai"></VueMarkdown>
+            <VueMarkdown :source="msg.content" v-if="msg.role === 'ai' && msg.content" class="msg msg-ai"></VueMarkdown>
             <template class="msg msg-human" v-else>{{ msg.content }}</template>
           </div>
           <div v-if="isThinking" class="cfa-chat-message cfa-chat-thinking">

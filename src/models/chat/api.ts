@@ -1,6 +1,5 @@
 import { http } from "@/helpers";
 
-// const getMessages = async () => http.get('https://cfa.itmedical.com/api/v1/patient/chat/messages', {
 const getMessages = async () => http.get('/chat', {
   params: {
     cfa_patient_session_uid: localStorage.getItem('cfa_patient_session_uid'), 
