@@ -5,6 +5,7 @@
     :placeholder="placeholder" 
     v-bind="$attrs"
     rows="1"
+    name="cfa-chat-textarea"
   />
 </template>
 <script setup lang="ts">
@@ -34,5 +35,6 @@ watch(value, () => {
     border: none;
     outline: none;
     font-size: 16px;
+    line-height: 24px;
   }
 </style>

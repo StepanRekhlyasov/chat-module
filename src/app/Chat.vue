@@ -10,15 +10,16 @@
           <IconClose @click="isOpen = false" class="cfa-chat-close" />
         </header>
         <div class="cfa-chat-body">
-          <div
-            v-for="(msg, index) in messages"
-            :key="index"
-            class="cfa-chat-message"
-            :class="'cfa-chat-message--' + msg.role"
-          >
-            <VueMarkdown :source="msg.content" v-if="msg.role === 'ai' && msg.content" class="msg msg-ai"></VueMarkdown>
-            <template class="msg msg-human" v-else>{{ msg.content }}</template>
-          </div>
+          <template v-for="(msg) in messages" :key="msg.id">
+            <div
+              v-if="msg.content"
+              class="cfa-chat-message"
+              :class="['cfa-chat-message--' + msg.role, { 'hidden': !msg.content }]"
+            >
+              <VueMarkdown :source="msg.content" v-if="msg.role === 'ai' && msg.content" class="msg msg-ai"></VueMarkdown>
+              <template class="msg msg-human" v-else>{{ msg.content }}</template>
+            </div>
+          </template>
           <div v-show="isThinking" class="cfa-chat-message cfa-chat-thinking">
             <Spinner :size="16" style="margin-right: 8px;"/>
             <span>Assistant is thinking{{ dots }}</span>
@@ -130,6 +131,7 @@ watch(() => isOpen.value, () => {
   color: var(--color-grey);
   display: flex;
   align-items: center;
+  padding: 0 16px;
 }
 
 .cfa-chat-widget {
@@ -229,7 +231,6 @@ watch(() => isOpen.value, () => {
     padding: 0 16px;
   }
   .icon-wrapper {
-    content: '';
     background-color: var(--color-primary);
     border-radius: 50%;
     width: 20px;
@@ -238,6 +239,7 @@ watch(() => isOpen.value, () => {
     align-items: center;
     justify-content: center;
     padding: 10px;
+    box-sizing: initial;
     .icon-send {
       cursor: pointer;
       color: var(--color-white);
