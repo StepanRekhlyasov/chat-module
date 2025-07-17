@@ -1,13 +1,13 @@
 <template>
-  <div class="cfa-chat-widget">
+  <div class="cfa-chat-widget" :class="{'cfa-chat-widget--mobile': widgetStore.isMobile}">
     <ChatToggle 
       v-model:isOpen="isOpen" 
     />
     <transition :name="widgetStore.isMobile ? 'cfa-chat-fade' : 'cfa-chat-swoop'">
       <div class="cfa-chat-window" v-if="isOpen" :class="{'cfa-chat-window--mobile': widgetStore.isMobile}">
         <header class="cfa-chat-header">
-          <span><IconAssistant :color="'white'"/>Care Flow AI Assistant</span>
-          <button class="cfa-chat-close" @click="isOpen = false">×</button>
+          <CareFlowAssistantText :theme="'light'"/>
+          <IconClose @click="isOpen = false" class="cfa-chat-close" />
         </header>
         <div class="cfa-chat-body">
           <div
@@ -19,7 +19,8 @@
             <VueMarkdown :source="msg.content" v-if="msg.role === 'ai' && msg.content" class="msg msg-ai"></VueMarkdown>
             <template class="msg msg-human" v-else>{{ msg.content }}</template>
           </div>
-          <div v-if="isThinking" class="cfa-chat-message cfa-chat-thinking">
+          <div v-show="isThinking" class="cfa-chat-message cfa-chat-thinking">
+            <Spinner :size="16" style="margin-right: 8px;"/>
             <span>Assistant is thinking{{ dots }}</span>
           </div>
         </div>
@@ -27,8 +28,12 @@
           <div v-for="s in suggestions" @click="sendMessage(s)" class="cfa-chat-suggestion">{{ s }}</div>
         </div>
         <footer class="cfa-chat-footer">
-          <InputTextarea @keydown.enter="keyDownEnter" v-model="input" placeholder="Type your message..." style="font-size: 16px;"/>
-          <IconSend class="iconSend" @click="sendMessage()" />
+          <div class="cfa-chat-input-wrapper">
+            <InputTextarea @keydown.enter="keyDownEnter" v-model="input" placeholder="Type a message..." style="font-size: 16px;"/>
+            <div class="icon-wrapper">
+              <IconSend class="icon-send" @click="sendMessage()" />
+            </div>
+          </div>
         </footer>
       </div>
     </transition>
@@ -38,7 +43,7 @@
 
 <script setup lang="ts">
 import { computed, onBeforeMount, onMounted, ref, watch } from 'vue'
-import { ChatToggle, IconAssistant, IconSend, InputTextarea } from '@/ui'
+import { ChatToggle, CareFlowAssistantText, IconSend, InputTextarea, IconClose, Spinner } from '@/ui'
 import { useChatStore, useWidgetStore } from '@/models'
 import { storeToRefs } from 'pinia'
 import VueMarkdown from 'vue-markdown-render'
@@ -123,17 +128,19 @@ watch(() => isOpen.value, () => {
 <style scoped lang="scss">
 .cfa-chat-thinking {
   color: var(--color-grey);
+  display: flex;
+  align-items: center;
 }
-.cfa-chat-window--mobile {
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+
+.cfa-chat-widget {
   position: fixed;
-  width: auto;
-  height: auto;
-  margin: 0;
-  border-radius: 0;
+  bottom: 20px;
+  right: 20px;
+  font-family: inherit;
+  z-index: 9999;
+  textarea {
+    font-family: inherit;
+  }
 }
 .cfa-chat-suggestions{
   display: flex;
@@ -150,5 +157,112 @@ watch(() => isOpen.value, () => {
     margin-bottom: 10px;
     margin-left: 10px;
   }
+}
+
+.cfa-chat-window {
+  width: 604px;
+  height: 810px;
+  max-height: 90vh;
+  background: #fff;
+  border-radius: 32px;
+  box-shadow: 0px 4px 36.2px 0px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  margin-top: 10px;
+  
+  &--mobile {
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    position: fixed;
+    width: auto;
+    height: auto;
+    margin: 0;
+    border-radius: 0;
+    max-height: 100vh;
+  }
+}
+
+.cfa-chat-header {
+  background: var(--color-primary);
+  color: white;
+  padding: 16px 24px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  span{
+    display: flex;
+    align-items: center;
+    font-size: 20px;
+    svg{
+      margin-right: 10px;
+    }
+  }
+}
+
+.cfa-chat-close {
+  cursor: pointer;
+}
+
+.cfa-chat-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 10px 0;
+  overflow-y: auto;
+  background: var(--color-white);
+}
+.cfa-chat-input-wrapper{
+  border-radius: 71px;
+  border: 1px solid var(--color-grey-light);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  textarea{
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 0 16px;
+  }
+  .icon-wrapper {
+    content: '';
+    background-color: var(--color-primary);
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    .icon-send {
+      cursor: pointer;
+      color: var(--color-white);
+    }
+  }
+}
+
+.cfa-chat-footer {
+  display: flex;
+  padding: 10px;
+  align-items: center;
+}
+
+.cfa-chat-footer input {
+  flex: 1;
+  padding: 6px;
+  font-size: 14px;
+}
+
+.cfa-chat-footer button {
+  margin-left: 8px;
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  cursor: pointer;
 }
 </style>
