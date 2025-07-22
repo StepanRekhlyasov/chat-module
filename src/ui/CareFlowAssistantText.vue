@@ -20,7 +20,7 @@
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
-  font-size: 22px;
+  font-size: 16px;
   font-weight: 600;
   .online-status {
     font-size: 12px;

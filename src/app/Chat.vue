@@ -162,8 +162,8 @@ watch(() => isOpen.value, () => {
 }
 
 .cfa-chat-window {
-  width: 604px;
-  height: 810px;
+  width: 456px;
+  height: 575px;
   max-height: 90vh;
   background: #fff;
   border-radius: 32px;
@@ -190,7 +190,7 @@ watch(() => isOpen.value, () => {
 .cfa-chat-header {
   background: var(--color-primary);
   color: white;
-  padding: 16px 24px;
+  padding: 12px 24px 12px 16px;
   font-weight: bold;
   display: flex;
   justify-content: space-between;

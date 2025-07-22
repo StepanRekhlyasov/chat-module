@@ -41,8 +41,10 @@ function toggleChat() {
   flex-direction: column;
   border: none;
   border-radius: 100px;
-  padding: 16px 26px;
-  font-size: 18px;
+  padding: 9px 12px;
+  width: 260px;
+  box-sizing: border-box;
+  font-size: 16px;
   cursor: pointer;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
   transition: .25s;
