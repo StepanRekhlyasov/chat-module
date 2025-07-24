@@ -18,13 +18,13 @@ function initWidget(params?: Params) {
     document.body.appendChild(container)
     const app = createApp(Chat)
     app.use(createPinia())
-    app.mount(`#${containerId}`)
-
     //init store
     const getParams = getScriptQueryParams()
     params = {...params, cfa_practitioner_uid: getParams?.get('cfa_practitioner_uid') || undefined}
     const store = useWidgetStore()
     store.initStore(params)
+    app.mount(`#${containerId}`)
+
   }
 
   // Set flag to avoid reinit

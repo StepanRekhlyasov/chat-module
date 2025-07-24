@@ -42,7 +42,8 @@ function toggleChat() {
   border: none;
   border-radius: 100px;
   padding: 9px 12px;
-  width: 260px;
+  padding-right: 24px;
+  min-width: 260px;
   box-sizing: border-box;
   font-size: 16px;
   cursor: pointer;

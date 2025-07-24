@@ -61,7 +61,7 @@ const suggestions = computed(() => {
   if(lastMessage?.token){
     localStorage.setItem('cfa_token', lastMessage?.token)
   }
-  return lastMessage?.suggestions
+  return lastMessage?.suggestions 
 })
 
 function keyDownEnter(e: KeyboardEvent) {
@@ -240,9 +240,14 @@ watch(() => isOpen.value, () => {
     justify-content: center;
     padding: 10px;
     box-sizing: initial;
+    position: relative;
     .icon-send {
       cursor: pointer;
       color: var(--color-white);
+      position: absolute;
+      top: 11px;
+      left: -1px;
+      height: 20px;
     }
   }
 }
