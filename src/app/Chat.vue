@@ -272,4 +272,10 @@ watch(() => isOpen.value, () => {
   padding: 6px 12px;
   cursor: pointer;
 }
+
+.cfa-chat-body {
+  :deep(a) {
+    text-decoration: underline!important;
+  }
+}
 </style>
