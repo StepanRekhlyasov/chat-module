@@ -20,7 +20,7 @@ function initWidget(params?: Params) {
     app.use(createPinia())
     //init store
     const getParams = getScriptQueryParams()
-    params = {...params, cfa_practitioner_uid: getParams?.get('cfa_practitioner_uid') || undefined}
+    params = {...params, cfa_practitioner_uid: getParams?.get('cfa_integration_uid') || undefined}
     const store = useWidgetStore()
     store.initStore(params)
     app.mount(`#${containerId}`)
